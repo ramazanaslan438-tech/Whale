@@ -1,0 +1,9 @@
+# WHALE.IO - Reklam Ağı Yetkili Satıcı Doğrulama Dosyası (ads.txt)
+# Bu dosyayı sitenizin kök dizininde (siteadiniz.com/ads.txt) yayınlayın.
+#
+# 1. Google AdSense kullanıyorsanız aşağıdaki satırın başındaki '#' işaretini kaldırın
+#    ve pub-XXXXXXXXXXXXXXXX kısmını kendi yayıncı kimliğinizle değiştirin:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+#
+# 2. Adsterra, Monetag veya başka bir reklam ağı kullanıyorsanız panelinizin
+#    "ads.txt" bölümünden kopyaladığınız satırları aşağıya ekleyin:
