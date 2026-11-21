@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Algor Chronos</title>
+  <style>
+    :root {
+      --bg: #05080f;
+      --card: rgba(13, 21, 38, 0.8);
+      --border: rgba(86, 171, 255, 0.2);
+      --accent: #38bdf8;
+      --gold: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.09), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.08), transparent 40%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card.piti:hover {
+      border-color: #f472b6;
+    }
+
+    .icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #030712;
+    }
+
+    .piti .btn {
+      background: linear-gradient(135deg, #db2777, #f472b6);
+      color: #fff;
+    }
+
+    .donate {
+      background: var(--card);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .donate-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .donate-top strong {
+      color: #fbbf24;
+      font-size: 15px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .wallet-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(3, 7, 18, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .addr {
+      flex: 1;
+      font-family: monospace;
+      font-size: 13px;
+      color: #e2e8f0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      user-select: all;
+    }
+
+    .copy-btn {
+      background: #f59e0b;
+      color: #05080f;
+      border: 0;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-btn.ok {
+      background: #10b981;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    footer a {
+      color: #94a3b8;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>The Algor Chronos</h1>
+      <p class="subtitle">Oynamak istediğin projeyi seç</p>
+    </header>
+
+    <section class="grid">
+      <a href="/whale.html" class="card">
+        <div>
+          <div class="icon">🐋</div>
+          <h2>WHALE.IO</h2>
+          <p>3B odada kaldıraçlı işlemler ve piyasa manipülasyon araçlarıyla servetini büyüt.</p>
+        </div>
+        <div class="btn">Oyunu Aç →</div>
+      </a>
+
+      <a href="/piti.html" class="card piti">
+        <div>
+          <div class="icon">✨</div>
+          <h2>Pıtı'nın Parıltı Avı</h2>
+          <p>Karanlık 3D arenada parlayan kristalleri topla, komboları katla ve dikenlerden kaç.</p>
+        </div>
+        <div class="btn">Oyunu Aç →</div>
+      </a>
+    </section>
+
+    <section class="donate">
+      <div class="donate-top">
+        <strong>⚡ Bağış / Destek (Donate)</strong>
+        <span class="badge">USDT • BEP20</span>
+      </div>
+      <div class="wallet-box">
+        <span class="addr" id="wallet">0x50af814ea0fc047aa955b0182e1da631cc1219f2</span>
+        <button class="copy-btn" id="copyBtn" onclick="copyAddr()">Kopyala</button>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 The Algor Chronos · <a href="/privacy.html">Gizlilik Politikası</a>
+    </footer>
+  </main>
+
+  <script>
+    function copyAddr() {
+      const text = document.getElementById('wallet').innerText.trim();
+      const btn = document.getElementById('copyBtn');
+      const done = () => {
+        btn.textContent = 'Kopyalandı ✓';
+        btn.classList.add('ok');
+        setTimeout(() => {
+          btn.textContent = 'Kopyala';
+          btn.classList.remove('ok');
+        }, 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      cb();
+    }
+  </script>
+</body>
+</html>
